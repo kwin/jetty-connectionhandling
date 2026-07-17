@@ -167,8 +167,9 @@ class HttpClientTest {
         }
     }
 
+    private static final int WAIT_TIME = 5000; // milliseconds to wait for connections to close after client.close()
+
     @Test
-    @Disabled
     void testGetHttp1() throws Exception {
         HttpServer httpServer = new HttpServer();
         httpServer.start();
@@ -176,13 +177,17 @@ class HttpClientTest {
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpUrl())));
         client.close();
-        
+        // wait a bit for connections to close
+        try {
+            Thread.sleep(WAIT_TIME); // wait a bit for connections to close
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         httpServer.stop();
     }
 
     @Test
-    @Disabled
     void testGetHttp1ViaTLS() throws Exception {
         HttpServer httpServer = new HttpServer();
         httpServer.start();
@@ -191,7 +196,12 @@ class HttpClientTest {
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpsUrl())));
         client.close();
-        
+        // wait a bit for connections to close
+        try {
+            Thread.sleep(WAIT_TIME); // wait a bit for connections to close
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         httpServer.stop();
     }
@@ -205,7 +215,12 @@ class HttpClientTest {
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpsUrl())));
         client.close();
-        
+        // wait a bit for connections to close
+        try {
+            Thread.sleep(WAIT_TIME); // wait a bit for connections to close
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         httpServer.stop();
     }
@@ -221,7 +236,7 @@ class HttpClientTest {
         client.close();
         // wait a bit for connections to close
         try {
-            Thread.sleep(10000); // wait a bit for connections to close
+            Thread.sleep(WAIT_TIME); // wait a bit for connections to close
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
