@@ -117,10 +117,10 @@ public class HttpServer {
             SslConnectionFactory tls = new SslConnectionFactory(ssl, alpn.getProtocol());
             if (http1 != null) {
                 httpsConnector = new ServerConnector(server, tls, alpn, http2, http1);
-                httpsConnector.addBean(new ConnectionListener("HTTP2 and 1 via SSL"));
+                httpsConnector.addBean(new ConnectionListener("TLS Server Connector (HTTP/2 + HTTP/1.1)"));
             } else {
                 httpsConnector = new ServerConnector(server, tls, alpn, http2);
-                httpsConnector.addBean(new ConnectionListener("HTTP2 via SSL"));
+                httpsConnector.addBean(new ConnectionListener("TLS Server Connector (HTTP/2)"));
             }
             server.addConnector(httpsConnector);
             try {
@@ -159,7 +159,7 @@ public class HttpServer {
             if (port != -1) {
                 http3Connector.setPort(port);
             }
-            http3Connector.addBean(new ConnectionListener("HTTP3"));
+            http3Connector.addBean(new ConnectionListener("HTTP3 Server Connector"));
             server.addConnector(http3Connector);
             try {
                 http3Connector.start();
@@ -177,7 +177,7 @@ public class HttpServer {
 
         server = new Server();
         httpConnector = new ServerConnector(server);
-        httpConnector.addBean(new ConnectionListener("HTTP"));
+        httpConnector.addBean(new ConnectionListener("HTTP Server Connector"));
         // always add the HTTP 1.1 connector
         server.addConnector(httpConnector);
 

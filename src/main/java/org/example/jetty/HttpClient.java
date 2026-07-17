@@ -99,7 +99,7 @@ public final class HttpClient implements Closeable {
        // httpClient.setConnectTimeout(connectTimeout);
         //httpClient.setIdleTimeout(requestTimeout);
         
-        httpClient.addBean(new ConnectionListener("Jetty HTTP Client Transporter"));
+        httpClient.addBean(new ConnectionListener("Jetty HTTP Client"));
         
         try {
             httpClient.start();
