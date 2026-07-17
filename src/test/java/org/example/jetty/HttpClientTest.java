@@ -173,6 +173,7 @@ class HttpClientTest {
         HttpServer httpServer = new HttpServer();
         httpServer.start();
         HttpClient client = new HttpClient(HttpClient.HttpVersion.HTTP_1_1, false);
+        assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpUrl())));
         client.close();
         
@@ -187,6 +188,7 @@ class HttpClientTest {
         httpServer.start();
         httpServer.addHttp2Connector(true);
         HttpClient client = new HttpClient(HttpClient.HttpVersion.HTTP_1_1, true);
+        assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpsUrl())));
         client.close();
         
@@ -200,6 +202,7 @@ class HttpClientTest {
         httpServer.start();
         httpServer.addHttp2Connector(false);
         HttpClient client = new HttpClient(HttpClient.HttpVersion.HTTP_2, true);
+        assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttpsUrl())));
         client.close();
         
@@ -213,6 +216,7 @@ class HttpClientTest {
         httpServer.start();
         httpServer.addHttp3Connector(-1);
         HttpClient client = new HttpClient(HttpClient.HttpVersion.HTTP_3, true);
+        assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttp3Url())));
         client.close();
         
