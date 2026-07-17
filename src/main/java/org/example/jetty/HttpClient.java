@@ -40,13 +40,13 @@ public final class HttpClient implements Closeable {
         this.client = createClient(httpVersion, insecure);
     }
 
-    protected void get(URI uri) throws Exception {
+    protected int get(URI uri) throws Exception {
         Request request = client.newRequest(uri).method("GET");
        
         try (InputStreamResponseListener listener = new InputStreamResponseListener()) {
             request.send(listener);
             Response response = listener.get(5, java.util.concurrent.TimeUnit.SECONDS);
-            response.getStatus();
+            return response.getStatus();
         }
     }
 
