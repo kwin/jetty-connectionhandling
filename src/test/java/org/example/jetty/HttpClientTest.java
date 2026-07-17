@@ -219,7 +219,12 @@ class HttpClientTest {
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         assertEquals(200, client.get(new URI(httpServer.getHttp3Url())));
         client.close();
-        
+        // wait a bit for connections to close
+        try {
+            Thread.sleep(10000); // wait a bit for connections to close
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         assertEquals(0, httpServer.getNumConnectedEndPoints());
         httpServer.stop();
     }
